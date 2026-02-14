@@ -1,0 +1,95 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+#garden {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, #a2d2ff 0%, #ccffaf 100%); /* Ciel bleu vers herbe verte */
+    position: relative;
+    cursor: crosshair;
+}
+
+.instructions {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 22px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    pointer-events: none;
+}
+
+/* Style de la fleur */
+.flower {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    animation: grow 1.5s forwards;
+    z-index: 5;
+}
+
+/* Pétales de la fleur */
+.flower::before, .flower::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: 50%;
+}
+.flower::before { transform: rotate(60deg); }
+.flower::after { transform: rotate(-60deg); }
+
+@keyframes grow {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    100% { transform: scale(2.5) rotate(360deg); opacity: 1; }
+}
+
+/* Style du message secret */
+#secret-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    z-index: 100;
+    display: none; /* Masqué par défaut */
+    width: 80%;
+    max-width: 400px;
+}
+
+#secret-message h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #ff006e;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+#secret-message p {
+    color: #555;
+    font-size: 18px;
+}
+
+.fade-in {
+    display: block !important;
+    animation: fadeInAnimation 2s forwards;
+}
+
+@keyframes fadeInAnimation {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+h1{
+    color: #ff006e;
+}
